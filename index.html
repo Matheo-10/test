@@ -11,8 +11,8 @@
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #eaf5ff;
-      color: #18324b;
+      background: #10172f;
+      color: #f2f4ff;
       font-family: system-ui, sans-serif;
     }
     main { width: min(680px, 92vw); text-align: center; }
@@ -21,13 +21,13 @@
     canvas {
       display: block;
       width: 100%;
-      border: 4px solid #18324b;
+      border: 4px solid #27345b;
       border-radius: 14px;
-      background: linear-gradient(#9cddff 0 72%, #a7e38b 72%);
-      box-shadow: 0 10px 24px #18324b22;
+      background: linear-gradient(#17234b 0 72%, #26334a 72%);
+      box-shadow: 0 10px 24px #0006;
     }
     .hint { margin-top: 12px; font-size: .95rem; }
-    kbd { padding: 2px 7px; border: 1px solid #8aa0b5; border-radius: 5px; background: white; }
+    kbd { padding: 2px 7px; border: 1px solid #65708f; border-radius: 5px; background: #202945; color: white; }
   </style>
 </head>
 <body>
@@ -57,15 +57,18 @@
       player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // Sol og en liten sky
-      ctx.fillStyle = '#ffd45c';
-      ctx.beginPath(); ctx.arc(545, 65, 30, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#ffffffaa';
-      ctx.beginPath(); ctx.ellipse(115, 78, 42, 16, 0, 0, Math.PI * 2); ctx.fill();
+      // Stjerner
+      ctx.fillStyle = '#ffffff';
+      [[70, 48], [155, 112], [235, 55], [340, 95], [425, 42], [500, 125], [590, 105], [80, 170], [290, 155], [545, 190]].forEach(([x, y]) => {
+        ctx.beginPath(); ctx.arc(x, y, 2, 0, Math.PI * 2); ctx.fill();
+      });
+      // Måne
+      ctx.fillStyle = '#fff1ad';
+      ctx.beginPath(); ctx.arc(545, 65, 28, 0, Math.PI * 2); ctx.fill();
       // Bakken
-      ctx.fillStyle = '#68bd58';
+      ctx.fillStyle = '#35445a';
       ctx.fillRect(0, 260, canvas.width, 100);
-      ctx.fillStyle = '#4b9f45';
+      ctx.fillStyle = '#52677a';
       ctx.fillRect(0, 260, canvas.width, 8);
       // Figur
       ctx.fillStyle = '#ff704f';
