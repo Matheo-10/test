@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fram og tilbake</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #eaf5ff;
+      color: #18324b;
+      font-family: system-ui, sans-serif;
+    }
+    main { width: min(680px, 92vw); text-align: center; }
+    h1 { margin: 0 0 8px; }
+    p { margin: 0 0 18px; }
+    canvas {
+      display: block;
+      width: 100%;
+      border: 4px solid #18324b;
+      border-radius: 14px;
+      background: linear-gradient(#9cddff 0 72%, #a7e38b 72%);
+      box-shadow: 0 10px 24px #18324b22;
+    }
+    .hint { margin-top: 12px; font-size: .95rem; }
+    kbd { padding: 2px 7px; border: 1px solid #8aa0b5; border-radius: 5px; background: white; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fram og tilbake</h1>
+    <p>Flytt figuren fra side til side!</p>
+    <canvas id="game" width="640" height="360" aria-label="Et enkelt spill der du flytter en figur sidelengs"></canvas>
+    <div class="hint">Bruk <kbd>A</kbd> og <kbd>D</kbd> for å gå. Du kan også bruke ← og →.</div>
+  </main>
+  <script>
+    const canvas = document.querySelector('#game');
+    const ctx = canvas.getContext('2d');
+    const player = { x: 300, y: 270, width: 42, height: 54, speed: 5 };
+    const keys = new Set();
+
+    window.addEventListener('keydown', (event) => {
+      const key = event.key.toLowerCase();
+      if (['a', 'd', 'arrowleft', 'arrowright'].includes(key)) event.preventDefault();
+      keys.add(key);
+    });
+    window.addEventListener('keyup', (event) => keys.delete(event.key.toLowerCase()));
+    window.addEventListener('blur', () => keys.clear());
+
+    function draw() {
+      if (keys.has('a') || keys.has('arrowleft')) player.x -= player.speed;
+      if (keys.has('d') || keys.has('arrowright')) player.x += player.speed;
+      player.x = Math.max(0, Math.min(canvas.width - player.width, player.x));
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Sol og en liten sky
+      ctx.fillStyle = '#ffd45c';
+      ctx.beginPath(); ctx.arc(545, 65, 30, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ffffffaa';
+      ctx.beginPath(); ctx.ellipse(115, 78, 42, 16, 0, 0, Math.PI * 2); ctx.fill();
+      // Bakken
+      ctx.fillStyle = '#68bd58';
+      ctx.fillRect(0, 260, canvas.width, 100);
+      ctx.fillStyle = '#4b9f45';
+      ctx.fillRect(0, 260, canvas.width, 8);
+      // Figur
+      ctx.fillStyle = '#ff704f';
+      ctx.fillRect(player.x, player.y, player.width, player.height);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(player.x + 9, player.y + 12, 8, 8);
+      ctx.fillRect(player.x + 26, player.y + 12, 8, 8);
+      ctx.fillStyle = '#18324b';
+      ctx.fillRect(player.x + 12, player.y + 15, 4, 4);
+      ctx.fillRect(player.x + 29, player.y + 15, 4, 4);
+      ctx.fillRect(player.x + 14, player.y + 36, 14, 4);
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+</body>
+</html>
